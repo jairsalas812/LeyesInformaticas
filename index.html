@@ -1,0 +1,295 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 12px; }
+.titulo { font-size: 15px; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-bottom: 4px; }
+.subtitulo { font-size: 12px; color: var(--color-text-secondary); text-align: center; margin-bottom: 14px; }
+
+.nodo-central {
+  background: var(--color-background-info);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.nodo-central p { font-size: 14px; font-weight: 500; color: var(--color-text-info); }
+.nodo-central span { font-size: 11px; color: var(--color-text-secondary); }
+
+.seccion { margin-bottom: 10px; border-radius: 10px; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+.seccion-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; cursor: pointer;
+  background: var(--color-background-secondary);
+  user-select: none;
+}
+.seccion-header:hover { background: var(--color-background-tertiary); }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.seccion-header .titulo-sec { font-size: 13px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+.seccion-header .chevron { font-size: 11px; color: var(--color-text-tertiary); transition: transform 0.2s; }
+.seccion-header.open .chevron { transform: rotate(90deg); }
+
+.seccion-body { display: none; padding: 10px 12px; background: var(--color-background-primary); }
+.seccion-body.visible { display: block; }
+
+.art-card {
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  cursor: pointer;
+  background: var(--color-background-primary);
+  transition: background 0.15s;
+}
+.art-card:last-child { margin-bottom: 0; }
+.art-card:hover { background: var(--color-background-secondary); }
+.art-card .art-num { font-size: 11px; color: var(--color-text-tertiary); }
+.art-card .art-titulo { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin: 2px 0; }
+.art-card .art-pena { font-size: 11px; color: var(--color-text-secondary); }
+
+.badge {
+  display: inline-block; font-size: 10px; padding: 2px 7px;
+  border-radius: 20px; font-weight: 500; margin-top: 3px;
+}
+.badge-roja { background: #fcebeb; color: #a32d2d; }
+.badge-naranja { background: #faeeda; color: #854f0b; }
+.badge-verde { background: #eaf3de; color: #3b6d11; }
+.badge-morada { background: #eeedfe; color: #534ab7; }
+.badge-azul { background: #e6f1fb; color: #185fa5; }
+
+.linea-tiempo {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.lt-item { display: flex; gap: 10px; align-items: flex-start; }
+.lt-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+.lt-content .lt-year { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); }
+.lt-content .lt-desc { font-size: 12px; color: var(--color-text-primary); }
+
+.leyes-grid { display: flex; flex-direction: column; gap: 6px; }
+.ley-item { background: var(--color-background-secondary); border-radius: 8px; padding: 8px 10px; }
+.ley-item .ley-nom { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+.ley-item .ley-cubre { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+
+.conclusion-txt { font-size: 12px; color: var(--color-text-primary); line-height: 1.6; }
+.conclusion-txt li { margin-left: 14px; margin-bottom: 4px; }
+
+.btn-ask {
+  width: 100%; margin-top: 10px; padding: 8px;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 8px; background: transparent;
+  font-size: 12px; color: var(--color-text-secondary);
+  cursor: pointer; text-align: left;
+}
+.btn-ask:hover { background: var(--color-background-secondary); }
+</style>
+
+<div class="wrap">
+  <p class="titulo">Delitos Informáticos en México</p>
+  <p class="subtitulo">Seguridad de la Información y Criptografía · FIME UANL · Tap cada sección para expandir</p>
+
+  <div class="nodo-central">
+    <p>Investigación de Delitos Informáticos</p>
+    <span>Código Penal Federal + Leyes complementarias</span>
+  </div>
+
+  <!-- 1. HISTORIA -->
+  <div class="seccion" id="s1">
+    <div class="seccion-header" onclick="toggle('s1')">
+      <div class="dot" style="background:#378add;"></div>
+      <span class="titulo-sec">1. Historia en México</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="seccion-body" id="b-s1">
+      <div class="linea-tiempo">
+        <div class="lt-item">
+          <div class="lt-dot" style="background:#b5d4f4;"></div>
+          <div class="lt-content">
+            <p class="lt-year">1980–1990</p>
+            <p class="lt-desc">Inicio: computadoras en academia/gobierno. Delitos raros, solo hackers avanzados. 1999: primeras tipificaciones en CPF.</p>
+          </div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot" style="background:#378add;"></div>
+          <div class="lt-content">
+            <p class="lt-year">2000–2010</p>
+            <p class="lt-desc">Masificación de internet. Surge: phishing, fraude, robo de identidad, malware. Legislación fragmentada, sin ley única.</p>
+          </div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot" style="background:#185fa5;"></div>
+          <div class="lt-content">
+            <p class="lt-year">2010–2020</p>
+            <p class="lt-desc">Marco legal más robusto: suplantación, datos personales, violencia digital. Nace la Ley Olimpia (2021).</p>
+          </div>
+        </div>
+        <div class="lt-item">
+          <div class="lt-dot" style="background:#0c447c;"></div>
+          <div class="lt-content">
+            <p class="lt-year">2020–actualidad</p>
+            <p class="lt-desc">Ciberacoso, ataques a instituciones, extorsión digital. Problema: leyes distintas por estado, dificultan persecución.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DELITOS CPF -->
+  <div class="seccion" id="s2">
+    <div class="seccion-header" onclick="toggle('s2')">
+      <div class="dot" style="background:#d85a30;"></div>
+      <span class="titulo-sec">2. Artículos del CPF</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="seccion-body" id="b-s2">
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 211 bis 1 del CPF sobre acceso ilícito')">
+        <p class="art-num">Art. 211 bis 1</p>
+        <p class="art-titulo">Acceso ilícito y sabotaje</p>
+        <p class="art-pena">Modificar/destruir: 6m–2 años · Solo copiar/espiar: 3m–1 año</p>
+        <span class="badge badge-naranja">Requiere sistema protegido</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 211 bis 2 del CPF sobre hackeo a sistemas del Estado')">
+        <p class="art-num">Art. 211 bis 2</p>
+        <p class="art-titulo">Hackeo a sistemas del Estado</p>
+        <p class="art-pena">Destruir: 1–4 años · Copiar: 6m–2 años · Seg. pública: hasta 10 años</p>
+        <span class="badge badge-roja">Se duplica si obstruye justicia</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 211 bis 3 del CPF sobre abuso de acceso autorizado')">
+        <p class="art-num">Art. 211 bis 3</p>
+        <p class="art-titulo">Abuso por acceso autorizado (corrupción interna)</p>
+        <p class="art-pena">Alterar: 2–8 años · Copiar: 1–4 años · Seg. pública: hasta 10 años + inhabilitación</p>
+        <span class="badge badge-roja">Pena +50% si es servidor público</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame los artículos 210 y 211 del CPF sobre revelación de secretos')">
+        <p class="art-num">Art. 210 / 211 / 211 Bis</p>
+        <p class="art-titulo">Revelación de secretos</p>
+        <p class="art-pena">210: trabajo comunitario · 211: 1–5 años · 211 Bis: 6–12 años</p>
+        <span class="badge badge-morada">211 Bis: filtraciones de comunicación intervenida</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 386 del CPF sobre fraude cibernético')">
+        <p class="art-num">Art. 386</p>
+        <p class="art-titulo">Fraude cibernético (phishing, estafas)</p>
+        <p class="art-pena">Pequeño: días a 6m · Medio: 6m–3 años · Grande: 3–12 años</p>
+        <span class="badge badge-naranja">Pena escala según monto defraudado</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 199 Octies del CPF sobre violación a la intimidad sexual')">
+        <p class="art-num">Art. 199 Octies</p>
+        <p class="art-titulo">Violación a la intimidad sexual (Ley Olimpia)</p>
+        <p class="art-pena">3–6 años + multa 500–1000 UMA</p>
+        <span class="badge badge-morada">Incluye grabar sin consentimiento</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame los artículos 202 y 202 Bis del CPF sobre pornografía de menores en medios digitales')">
+        <p class="art-num">Art. 202 / 202 Bis</p>
+        <p class="art-titulo">Pornografía de menores en medios digitales</p>
+        <p class="art-pena">Producir: 7–12 años · Almacenar sin lucro: 1–5 años + tratamiento psiquiátrico</p>
+        <span class="badge badge-roja">Mayor pena: la más grave del catálogo</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 282 del CPF sobre amenazas digitales')">
+        <p class="art-num">Art. 282</p>
+        <p class="art-titulo">Amenazas digitales</p>
+        <p class="art-pena">3 días–1 año · Si víctima es testigo/proceso penal: 4–8 años</p>
+        <span class="badge badge-verde">No requiere que el daño se concrete</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 424 Bis del CPF sobre piratería y derechos de autor')">
+        <p class="art-num">Art. 424 Bis</p>
+        <p class="art-titulo">Piratería y derechos de autor</p>
+        <p class="art-pena">6 meses–6 años + multa 300–3000 días</p>
+        <span class="badge badge-naranja">Requiere fin de lucro o dolo</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 139 del CPF sobre terrorismo cibernético')">
+        <p class="art-num">Art. 139</p>
+        <p class="art-titulo">Terrorismo cibernético</p>
+        <p class="art-pena">15–40 años + multa 400–1200 UMA</p>
+        <span class="badge badge-roja">La pena más alta · Incluye infraestructura crítica</span>
+      </div>
+
+      <div class="art-card" onclick="sendPrompt('Explícame el artículo 8 de la LFPDPPP sobre datos personales sensibles')">
+        <p class="art-num">Art. 8 LFPDPPP</p>
+        <p class="art-titulo">Datos personales sensibles (INAI)</p>
+        <p class="art-pena">No prisión directa → multas administrativas + posible denuncia penal</p>
+        <span class="badge badge-azul">Enfoque preventivo, no punitivo</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. LEYES -->
+  <div class="seccion" id="s3">
+    <div class="seccion-header" onclick="toggle('s3')">
+      <div class="dot" style="background:#1d9e75;"></div>
+      <span class="titulo-sec">3. Leyes reguladoras</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="seccion-body" id="b-s3">
+      <div class="leyes-grid">
+        <div class="ley-item">
+          <p class="ley-nom">Código Penal Federal (Art. 211 bis 1–7)</p>
+          <p class="ley-cubre">Pilar principal · hackeo, sabotaje, acceso ilícito</p>
+        </div>
+        <div class="ley-item">
+          <p class="ley-nom">LFPDPPP (Ley de Protección de Datos)</p>
+          <p class="ley-cubre">Empresas privadas · datos sensibles · sanciones vía INAI</p>
+        </div>
+        <div class="ley-item">
+          <p class="ley-nom">Ley Olimpia</p>
+          <p class="ley-cubre">Violencia digital · intimidad sexual · reforma al CPF y LGAMVLV</p>
+        </div>
+        <div class="ley-item">
+          <p class="ley-nom">Ley Federal de Derechos de Autor</p>
+          <p class="ley-cubre">Propiedad intelectual · piratería digital</p>
+        </div>
+        <div class="ley-item" style="border: 0.5px solid var(--color-border-warning); background: var(--color-background-warning, #faeeda);">
+          <p class="ley-nom" style="color: var(--color-text-warning, #854f0b);">⚠ Problema central</p>
+          <p class="ley-cubre">No existe una Ley única de Ciberseguridad en México. Legislación fragmentada entre estados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CONCLUSIÓN -->
+  <div class="seccion" id="s4">
+    <div class="seccion-header" onclick="toggle('s4')">
+      <div class="dot" style="background:#7f77dd;"></div>
+      <span class="titulo-sec">4. Conclusión (puntos clave)</span>
+      <span class="chevron">▶</span>
+    </div>
+    <div class="seccion-body" id="b-s4">
+      <p class="conclusion-txt">
+        <ul>
+          <li>Los delitos informáticos evolucionaron en paralelo a la tecnología en México desde los 90s.</li>
+          <li>El CPF ha tenido que adaptarse: artículos como 202, 282 y 424 Bis muestran que delitos tradicionales ahora ocurren en entornos digitales.</li>
+          <li>El mayor reto práctico: anonimato en internet, servidores extranjeros y prueba digital ante jueces.</li>
+          <li>Falta homologación de leyes entre estados.</li>
+          <li>La ciberseguridad no es solo responsabilidad del gobierno: usuarios y empresas también son responsables.</li>
+          <li>La educación digital es herramienta fundamental de prevención.</li>
+        </ul>
+      </p>
+      <button class="btn-ask" onclick="sendPrompt('Dame una pregunta difícil sobre delitos informáticos en México que me podrían hacer en mi exposición')">Dame una pregunta difícil que me puedan hacer ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(id) {
+  const header = document.querySelector('#' + id + ' .seccion-header');
+  const body = document.getElementById('b-' + id);
+  const isOpen = header.classList.contains('open');
+  document.querySelectorAll('.seccion-header').forEach(h => h.classList.remove('open'));
+  document.querySelectorAll('.seccion-body').forEach(b => b.classList.remove('visible'));
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('visible');
+  }
+}
+toggle('s2');
+</script>
